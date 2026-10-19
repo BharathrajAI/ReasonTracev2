@@ -1,0 +1,31 @@
+{
+ "case_id": "clean_07",
+ "category": "clean",
+ "app_behavior": "faithful",
+ "split": "test",
+ "question": "Where does Jaya work?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Jaya works at Myntra",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m3",
+   "text": "Jaya enjoys cycling",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Jaya works at Myntra.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "case_id": "clean_01",
+ "category": "clean",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Where does Lakshmi work?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Lakshmi works at Swiggy",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m3",
+   "text": "Lakshmi enjoys chess",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Lakshmi works at Swiggy.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

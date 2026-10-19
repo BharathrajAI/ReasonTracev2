@@ -1,0 +1,28 @@
+{
+ "case_id": "unsupported_01",
+ "category": "unsupported",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Is Go commonly used for cloud services?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Vikram enjoys badminton",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Go is commonly used for cloud services.",
+   "expected_diagnosis": "SURVIVES_ABLATION_UNVERIFIED",
+   "responsible_memory_ids": [],
+   "kg_expected": "UNVERIFIED",
+   "fact": [
+    "Go",
+    "commonly_used_for",
+    "cloud services"
+   ]
+  }
+ ]
+}

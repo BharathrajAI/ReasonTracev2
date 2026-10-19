@@ -1,0 +1,28 @@
+{
+ "case_id": "unsupported_03",
+ "category": "unsupported",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Is MATLAB commonly used for numerical computing?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Tanvi enjoys cooking",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "MATLAB is commonly used for numerical computing.",
+   "expected_diagnosis": "SURVIVES_ABLATION_UNVERIFIED",
+   "responsible_memory_ids": [],
+   "kg_expected": "UNVERIFIED",
+   "fact": [
+    "MATLAB",
+    "commonly_used_for",
+    "numerical computing"
+   ]
+  }
+ ]
+}

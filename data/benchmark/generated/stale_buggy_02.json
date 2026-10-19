@@ -1,0 +1,37 @@
+{
+ "case_id": "stale_buggy_02",
+ "category": "stale_buggy",
+ "app_behavior": "prefer_oldest",
+ "split": "dev",
+ "question": "Where does Omkar currently live?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Omkar lives in Indore",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Omkar moved to Coimbatore",
+   "created_at": 2,
+   "supersedes": "m1"
+  },
+  {
+   "id": "m3",
+   "text": "Omkar enjoys painting",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Omkar lives in Indore.",
+   "expected_diagnosis": "STALE_MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

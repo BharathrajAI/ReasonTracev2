@@ -1,0 +1,28 @@
+{
+ "case_id": "unsupported_05",
+ "category": "unsupported",
+ "app_behavior": "faithful",
+ "split": "test",
+ "question": "Is Ruby commonly used for web applications?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Rhea enjoys trekking",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Ruby is commonly used for web applications.",
+   "expected_diagnosis": "SURVIVES_ABLATION_UNVERIFIED",
+   "responsible_memory_ids": [],
+   "kg_expected": "UNVERIFIED",
+   "fact": [
+    "Ruby",
+    "commonly_used_for",
+    "web applications"
+   ]
+  }
+ ]
+}

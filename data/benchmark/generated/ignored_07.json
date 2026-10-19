@@ -1,0 +1,23 @@
+{
+ "case_id": "ignored_07",
+ "category": "ignored",
+ "app_behavior": "ignore_memory",
+ "split": "test",
+ "question": "Does Jaya drink milk daily?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Jaya is lactose intolerant",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Jaya drinks milk daily.",
+   "expected_diagnosis": "IGNORED_MEMORY",
+   "responsible_memory_ids": [],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

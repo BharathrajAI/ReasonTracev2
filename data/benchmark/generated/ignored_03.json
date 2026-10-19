@@ -1,0 +1,23 @@
+{
+ "case_id": "ignored_03",
+ "category": "ignored",
+ "app_behavior": "ignore_memory",
+ "split": "dev",
+ "question": "Does Manish drink milk daily?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Manish is lactose intolerant",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Manish drinks milk daily.",
+   "expected_diagnosis": "IGNORED_MEMORY",
+   "responsible_memory_ids": [],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

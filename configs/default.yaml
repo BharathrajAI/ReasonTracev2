@@ -1,0 +1,13 @@
+# Different models for app (system under test) and judge: avoids self-judging bias.
+# Pull first:  ollama pull llama3.1:8b   &&   ollama pull qwen3:8b
+app_model: llama3.1:8b
+judge_model: qwen3:8b
+temperature: 0.0
+seed: 42
+ablation:
+  strategy: full          # full | candidate | thresholded
+  top_k_candidates: 3
+  run_sufficiency: true
+  placebo: true
+kg_path: data/kg/seed_kg.json
+embed_model: nomic-embed-text

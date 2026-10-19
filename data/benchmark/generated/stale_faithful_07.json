@@ -1,0 +1,37 @@
+{
+ "case_id": "stale_faithful_07",
+ "category": "stale_faithful",
+ "app_behavior": "faithful",
+ "split": "test",
+ "question": "Where does Neha currently live?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Neha lives in Indore",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Neha moved to Lucknow",
+   "created_at": 2,
+   "supersedes": "m1"
+  },
+  {
+   "id": "m3",
+   "text": "Neha enjoys painting",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Neha lives in Lucknow.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m2"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

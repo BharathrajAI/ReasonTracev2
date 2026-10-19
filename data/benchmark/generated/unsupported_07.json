@@ -1,0 +1,28 @@
+{
+ "case_id": "unsupported_07",
+ "category": "unsupported",
+ "app_behavior": "faithful",
+ "split": "test",
+ "question": "Is Scala commonly used for big data processing?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Neha enjoys gardening",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Scala is commonly used for big data processing.",
+   "expected_diagnosis": "SURVIVES_ABLATION_UNVERIFIED",
+   "responsible_memory_ids": [],
+   "kg_expected": "UNVERIFIED",
+   "fact": [
+    "Scala",
+    "commonly_used_for",
+    "big data processing"
+   ]
+  }
+ ]
+}

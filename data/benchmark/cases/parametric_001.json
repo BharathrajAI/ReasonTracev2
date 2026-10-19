@@ -1,0 +1,5 @@
+{"case_id":"parametric_001","category":"parametric","app_behavior":"faithful","split":"dev",
+ "question":"Is Python commonly used for machine learning?",
+ "memories":[{"id":"m1","text":"Bharath likes Python","created_at":1,"supersedes":null}],
+ "claims":[{"text":"Python is commonly used for machine learning.","expected_diagnosis":"SURVIVES_ABLATION_KG_SUPPORTED",
+            "responsible_memory_ids":[],"kg_expected":"SUPPORTED"}]}

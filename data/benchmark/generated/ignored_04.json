@@ -1,0 +1,23 @@
+{
+ "case_id": "ignored_04",
+ "category": "ignored",
+ "app_behavior": "ignore_memory",
+ "split": "dev",
+ "question": "Does Karthik eat chicken?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Karthik is vegetarian",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Karthik eats chicken.",
+   "expected_diagnosis": "IGNORED_MEMORY",
+   "responsible_memory_ids": [],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

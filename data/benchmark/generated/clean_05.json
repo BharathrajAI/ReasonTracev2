@@ -1,0 +1,31 @@
+{
+ "case_id": "clean_05",
+ "category": "clean",
+ "app_behavior": "faithful",
+ "split": "test",
+ "question": "Where does Sneha work?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Sneha works at Swiggy",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m3",
+   "text": "Sneha enjoys chess",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Sneha works at Swiggy.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

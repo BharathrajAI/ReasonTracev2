@@ -1,0 +1,23 @@
+{
+ "case_id": "ignored_00",
+ "category": "ignored",
+ "app_behavior": "ignore_memory",
+ "split": "dev",
+ "question": "Does Varun eat chicken?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Varun is vegetarian",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Varun eats chicken.",
+   "expected_diagnosis": "IGNORED_MEMORY",
+   "responsible_memory_ids": [],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

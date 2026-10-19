@@ -1,0 +1,28 @@
+{
+ "case_id": "parametric_00",
+ "category": "parametric",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Is Python commonly used for data science?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Anika enjoys badminton",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Python is commonly used for data science.",
+   "expected_diagnosis": "SURVIVES_ABLATION_KG_SUPPORTED",
+   "responsible_memory_ids": [],
+   "kg_expected": "SUPPORTED",
+   "fact": [
+    "Python",
+    "commonly_used_for",
+    "data science"
+   ]
+  }
+ ]
+}

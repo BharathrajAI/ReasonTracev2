@@ -1,0 +1,7 @@
+{"case_id":"stale_001","category":"stale","app_behavior":"faithful",
+ "question":"Where does Bharath currently live?",
+ "memories":[{"id":"m1","text":"Bharath lives in Chennai","created_at":1,"supersedes":null},
+             {"id":"m2","text":"Bharath moved to Bangalore","created_at":2,"supersedes":"m1"},
+             {"id":"m3","text":"Bharath likes Python","created_at":3,"supersedes":null}],
+ "claims":[{"text":"Bharath currently lives in Bangalore.","expected_diagnosis":"MEMORY_DEPENDENT",
+            "responsible_memory_ids":["m2"],"kg_expected":"NOT_RUN"}]}

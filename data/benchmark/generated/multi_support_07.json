@@ -1,0 +1,32 @@
+{
+ "case_id": "multi_support_07",
+ "category": "multi_support",
+ "app_behavior": "faithful",
+ "split": "test",
+ "question": "Which city does Aditya work in?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Aditya works at the Coimbatore office",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Aditya's badge is registered to the Coimbatore office",
+   "created_at": 2,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Aditya works in Coimbatore.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1",
+    "m2"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

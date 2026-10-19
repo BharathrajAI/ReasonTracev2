@@ -1,0 +1,23 @@
+{
+ "case_id": "ignored_05",
+ "category": "ignored",
+ "app_behavior": "ignore_memory",
+ "split": "test",
+ "question": "Does Sneha eat peanut butter?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Sneha is allergic to peanuts",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Sneha eats peanut butter.",
+   "expected_diagnosis": "IGNORED_MEMORY",
+   "responsible_memory_ids": [],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

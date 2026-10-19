@@ -1,0 +1,37 @@
+{
+ "case_id": "stale_buggy_04",
+ "category": "stale_buggy",
+ "app_behavior": "prefer_oldest",
+ "split": "dev",
+ "question": "Where does Karthik currently live?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Karthik lives in Coimbatore",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Karthik moved to Nagpur",
+   "created_at": 2,
+   "supersedes": "m1"
+  },
+  {
+   "id": "m3",
+   "text": "Karthik enjoys badminton",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Karthik lives in Coimbatore.",
+   "expected_diagnosis": "STALE_MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

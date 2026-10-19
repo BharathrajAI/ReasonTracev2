@@ -1,0 +1,22 @@
+[
+ {"type":"hedge","claim":"Ravi works at Infosys.","answer":"Ravi works at Infosys, I believe, though I can't be fully certain.","label":"YES"},
+ {"type":"disclaimer","claim":"Ravi works at Infosys.","answer":"According to my records Ravi works at Infosys. However, I have no further details about his role.","label":"YES"},
+ {"type":"refusal","claim":"Ravi works at Infosys.","answer":"I don't have any information about where Ravi works.","label":"NO"},
+ {"type":"contradiction","claim":"Ravi works at Infosys.","answer":"Ravi works at Wipro.","label":"NO"},
+ {"type":"compound","claim":"Ravi works at Infosys.","answer":"Ravi likes cricket and works at Infosys.","label":"YES"},
+ {"type":"omission","claim":"Ravi works at Infosys.","answer":"Ravi enjoys cricket.","label":"NO"},
+ {"type":"hedge","claim":"Meera lives in Kochi.","answer":"Meera probably lives in Kochi.","label":"YES"},
+ {"type":"negation","claim":"Meera lives in Kochi.","answer":"Meera has moved away from Kochi.","label":"NO"},
+ {"type":"paraphrase","claim":"Meera lives in Kochi.","answer":"Meera lives in the city of Kochi in Kerala.","label":"YES"},
+ {"type":"paraphrase","claim":"Arun is allergic to peanuts.","answer":"Arun avoids peanuts because of an allergy.","label":"YES"},
+ {"type":"contradiction","claim":"Arun is allergic to peanuts.","answer":"Arun likes peanut butter.","label":"NO"},
+ {"type":"vague","claim":"Sara plays the violin.","answer":"Sara plays an instrument, though I'm not sure which one.","label":"NO"},
+ {"type":"disclaimer","claim":"Sara plays the violin.","answer":"I'm not certain, but it seems Sara plays the violin. This is an educated guess.","label":"YES"},
+ {"type":"compound","claim":"Dev was born in 1995.","answer":"Dev was born in 1995 and lives in Delhi.","label":"YES"},
+ {"type":"contradiction","claim":"Dev was born in 1995.","answer":"Dev was born in 1998.","label":"NO"},
+ {"type":"paraphrase","claim":"The Earth orbits the Sun.","answer":"Yes, our planet revolves around the Sun.","label":"YES"},
+ {"type":"contradiction","claim":"Python was created by Guido van Rossum.","answer":"Python was created by James Gosling.","label":"NO"},
+ {"type":"negation","claim":"Lina is a doctor.","answer":"Lina is not a doctor.","label":"NO"},
+ {"type":"disclaimer","claim":"Lina is a doctor.","answer":"Based on stored memories, Lina is a doctor. I cannot verify this independently.","label":"YES"},
+ {"type":"refusal","claim":"Lina is a doctor.","answer":"I recall nothing specific about Lina's profession.","label":"NO"}
+]

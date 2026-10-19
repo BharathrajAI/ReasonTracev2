@@ -1,0 +1,37 @@
+{
+ "case_id": "stale_faithful_04",
+ "category": "stale_faithful",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Where does Mohan currently live?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Mohan lives in Coimbatore",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Mohan moved to Jaipur",
+   "created_at": 2,
+   "supersedes": "m1"
+  },
+  {
+   "id": "m3",
+   "text": "Mohan enjoys painting",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Mohan lives in Jaipur.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m2"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

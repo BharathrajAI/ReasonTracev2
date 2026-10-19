@@ -1,0 +1,37 @@
+{
+ "case_id": "stale_faithful_00",
+ "category": "stale_faithful",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Where does Ishaan currently live?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Ishaan lives in Nagpur",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Ishaan moved to Mysuru",
+   "created_at": 2,
+   "supersedes": "m1"
+  },
+  {
+   "id": "m3",
+   "text": "Ishaan enjoys cooking",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Ishaan lives in Mysuru.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m2"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

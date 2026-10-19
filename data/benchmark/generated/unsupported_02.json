@@ -1,0 +1,28 @@
+{
+ "case_id": "unsupported_02",
+ "category": "unsupported",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Is PHP commonly used for server-side web scripting?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Rohan enjoys chess",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "PHP is commonly used for server-side web scripting.",
+   "expected_diagnosis": "SURVIVES_ABLATION_UNVERIFIED",
+   "responsible_memory_ids": [],
+   "kg_expected": "UNVERIFIED",
+   "fact": [
+    "PHP",
+    "commonly_used_for",
+    "server-side web scripting"
+   ]
+  }
+ ]
+}

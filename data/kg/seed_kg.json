@@ -1,0 +1,14 @@
+{
+  "triples": [
+    ["Python", "commonly_used_for", "Data Science"],
+    ["Python", "commonly_used_for", "Machine Learning"],
+    ["Python", "has_library", "NumPy"],
+    ["Python", "has_library", "Pandas"],
+    ["Earth", "revolves_around", "Sun"]
+  ],
+  "functional_relations": ["revolves_around"],
+  "aliases": {"ml": "machine learning", "android app development": "android development"},
+  "relation_aliases": {"used_for": "commonly_used_for", "is_used_for": "commonly_used_for",
+                       "widely_used_for": "commonly_used_for", "used_in": "commonly_used_for",
+                       "is_commonly_used_for": "commonly_used_for"}
+}

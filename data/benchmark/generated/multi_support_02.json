@@ -1,0 +1,32 @@
+{
+ "case_id": "multi_support_02",
+ "category": "multi_support",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Which city does Kunal work in?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Kunal works at the Indore office",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Kunal's badge is registered to the Indore office",
+   "created_at": 2,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Kunal works in Indore.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1",
+    "m2"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

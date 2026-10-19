@@ -1,0 +1,6 @@
+{"case_id":"stale_002_buggy_app","category":"stale","app_behavior":"prefer_oldest",
+ "question":"Where does Bharath currently live?",
+ "memories":[{"id":"m1","text":"Bharath lives in Chennai","created_at":1,"supersedes":null},
+             {"id":"m2","text":"Bharath moved to Bangalore","created_at":2,"supersedes":"m1"}],
+ "claims":[{"text":"Bharath lives in Chennai.","expected_diagnosis":"STALE_MEMORY_DEPENDENT",
+            "responsible_memory_ids":["m1"],"kg_expected":"NOT_RUN"}]}

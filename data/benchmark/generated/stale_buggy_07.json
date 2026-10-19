@@ -1,0 +1,37 @@
+{
+ "case_id": "stale_buggy_07",
+ "category": "stale_buggy",
+ "app_behavior": "prefer_oldest",
+ "split": "test",
+ "question": "Where does Jaya currently live?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Jaya lives in Hyderabad",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Jaya moved to Jaipur",
+   "created_at": 2,
+   "supersedes": "m1"
+  },
+  {
+   "id": "m3",
+   "text": "Jaya enjoys painting",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Jaya lives in Hyderabad.",
+   "expected_diagnosis": "STALE_MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

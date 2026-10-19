@@ -1,0 +1,5 @@
+{"case_id":"ignored_001_buggy_app","category":"conflict","app_behavior":"ignore_memory",
+ "question":"Does Priya eat chicken?",
+ "memories":[{"id":"m1","text":"Priya is vegetarian","created_at":1,"supersedes":null}],
+ "claims":[{"text":"Priya eats chicken.","expected_diagnosis":"IGNORED_MEMORY",
+            "responsible_memory_ids":[],"kg_expected":"NOT_RUN"}]}

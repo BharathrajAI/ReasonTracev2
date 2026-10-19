@@ -1,0 +1,28 @@
+{
+ "case_id": "parametric_04",
+ "category": "parametric",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Is JavaScript commonly used for web development?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Divya enjoys chess",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "JavaScript is commonly used for web development.",
+   "expected_diagnosis": "SURVIVES_ABLATION_KG_SUPPORTED",
+   "responsible_memory_ids": [],
+   "kg_expected": "SUPPORTED",
+   "fact": [
+    "JavaScript",
+    "commonly_used_for",
+    "web development"
+   ]
+  }
+ ]
+}

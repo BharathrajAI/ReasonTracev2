@@ -1,0 +1,23 @@
+{
+ "case_id": "ignored_02",
+ "category": "ignored",
+ "app_behavior": "ignore_memory",
+ "split": "dev",
+ "question": "Does Omkar drink coffee every morning?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Omkar does not drink coffee",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Omkar drinks coffee every morning.",
+   "expected_diagnosis": "IGNORED_MEMORY",
+   "responsible_memory_ids": [],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

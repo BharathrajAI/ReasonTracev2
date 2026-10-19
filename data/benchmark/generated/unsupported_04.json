@@ -1,0 +1,28 @@
+{
+ "case_id": "unsupported_04",
+ "category": "unsupported",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Is C commonly used for operating system development?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Mohan enjoys cycling",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "C is commonly used for operating system development.",
+   "expected_diagnosis": "SURVIVES_ABLATION_UNVERIFIED",
+   "responsible_memory_ids": [],
+   "kg_expected": "UNVERIFIED",
+   "fact": [
+    "C",
+    "commonly_used_for",
+    "operating system development"
+   ]
+  }
+ ]
+}

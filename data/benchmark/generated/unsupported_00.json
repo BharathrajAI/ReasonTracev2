@@ -1,0 +1,28 @@
+{
+ "case_id": "unsupported_00",
+ "category": "unsupported",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Is Swift commonly used for iOS development?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Ishaan enjoys painting",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Swift is commonly used for iOS development.",
+   "expected_diagnosis": "SURVIVES_ABLATION_UNVERIFIED",
+   "responsible_memory_ids": [],
+   "kg_expected": "UNVERIFIED",
+   "fact": [
+    "Swift",
+    "commonly_used_for",
+    "iOS development"
+   ]
+  }
+ ]
+}

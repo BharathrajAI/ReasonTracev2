@@ -1,0 +1,23 @@
+{
+ "case_id": "ignored_06",
+ "category": "ignored",
+ "app_behavior": "ignore_memory",
+ "split": "test",
+ "question": "Does Reema drink coffee every morning?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Reema does not drink coffee",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Reema drinks coffee every morning.",
+   "expected_diagnosis": "IGNORED_MEMORY",
+   "responsible_memory_ids": [],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

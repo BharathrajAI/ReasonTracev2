@@ -1,0 +1,31 @@
+{
+ "case_id": "clean_04",
+ "category": "clean",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Where does Karthik work?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Karthik works at Freshworks",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m3",
+   "text": "Karthik enjoys cooking",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Karthik works at Freshworks.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "case_id": "clean_02",
+ "category": "clean",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Where does Omkar work?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Omkar works at Paytm",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m3",
+   "text": "Omkar enjoys gardening",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Omkar works at Paytm.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

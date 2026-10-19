@@ -1,0 +1,28 @@
+{
+ "case_id": "unsupported_06",
+ "category": "unsupported",
+ "app_behavior": "faithful",
+ "split": "test",
+ "question": "Is Kotlin commonly used for Android development?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Pooja enjoys cooking",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Kotlin is commonly used for Android development.",
+   "expected_diagnosis": "SURVIVES_ABLATION_UNVERIFIED",
+   "responsible_memory_ids": [],
+   "kg_expected": "UNVERIFIED",
+   "fact": [
+    "Kotlin",
+    "commonly_used_for",
+    "Android development"
+   ]
+  }
+ ]
+}

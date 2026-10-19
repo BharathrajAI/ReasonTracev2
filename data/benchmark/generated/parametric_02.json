@@ -1,0 +1,28 @@
+{
+ "case_id": "parametric_02",
+ "category": "parametric",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Does Python have a data analysis library called Pandas?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Kunal enjoys gardening",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Python has a data analysis library called Pandas.",
+   "expected_diagnosis": "SURVIVES_ABLATION_KG_SUPPORTED",
+   "responsible_memory_ids": [],
+   "kg_expected": "SUPPORTED",
+   "fact": [
+    "Python",
+    "has_library",
+    "Pandas"
+   ]
+  }
+ ]
+}

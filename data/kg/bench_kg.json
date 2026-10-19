@@ -1,0 +1,55 @@
+{
+ "triples": [
+  [
+   "Python",
+   "commonly_used_for",
+   "data science"
+  ],
+  [
+   "Python",
+   "has_library",
+   "NumPy"
+  ],
+  [
+   "Python",
+   "has_library",
+   "Pandas"
+  ],
+  [
+   "Earth",
+   "revolves_around",
+   "Sun"
+  ],
+  [
+   "JavaScript",
+   "commonly_used_for",
+   "web development"
+  ],
+  [
+   "R",
+   "commonly_used_for",
+   "statistical computing"
+  ],
+  [
+   "SQL",
+   "commonly_used_for",
+   "querying databases"
+  ],
+  [
+   "Rust",
+   "commonly_used_for",
+   "systems programming"
+  ]
+ ],
+ "functional_relations": [
+  "revolves_around"
+ ],
+ "aliases": {},
+ "relation_aliases": {
+  "used_for": "commonly_used_for",
+  "is_used_for": "commonly_used_for",
+  "widely_used_for": "commonly_used_for",
+  "used_in": "commonly_used_for",
+  "is_commonly_used_for": "commonly_used_for"
+ }
+}

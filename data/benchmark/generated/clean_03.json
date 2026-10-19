@@ -1,0 +1,31 @@
+{
+ "case_id": "clean_03",
+ "category": "clean",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Where does Manish work?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Manish works at Myntra",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m3",
+   "text": "Manish enjoys chess",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Manish works at Myntra.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}

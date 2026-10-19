@@ -1,0 +1,5 @@
+{"case_id":"unsupported_001","category":"unsupported","app_behavior":"faithful","split":"dev",
+ "question":"Is Java commonly used for Android development?",
+ "memories":[{"id":"m1","text":"Bharath likes Python","created_at":1,"supersedes":null}],
+ "claims":[{"text":"Java is commonly used for Android development.","expected_diagnosis":"SURVIVES_ABLATION_UNVERIFIED",
+            "responsible_memory_ids":[],"kg_expected":"UNVERIFIED"}]}

@@ -1,0 +1,32 @@
+{
+ "case_id": "multi_support_03",
+ "category": "multi_support",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Which city does Tara work in?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Tara works at the Mumbai office",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Tara's badge is registered to the Mumbai office",
+   "created_at": 2,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Tara works in Mumbai.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1",
+    "m2"
+   ],
+   "kg_expected": "NOT_RUN"
+  }
+ ]
+}
