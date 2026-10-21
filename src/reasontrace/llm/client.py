@@ -35,10 +35,15 @@ class OllamaClient:
                  cache_path: str | None = ".cache/llm_cache.db"):
         self.model, self.temperature, self.seed = model, temperature, seed
         self.cache = _Cache(cache_path) if cache_path else None
-        self.calls = 0          # uncached calls only (true cost)
+        self.calls = 0          # uncached calls only (depends on cache state)
+        self.requests = 0       # ALL asks incl. cache hits = cache-independent cost
+        self.tokens = 0         # generated tokens over REAL calls (eval_count)
+        self.seconds = 0.0      # model time over REAL calls
+        self.thinking_chars = 0 # hidden reasoning text returned by the server (should be 0)
         self.cache_hits = 0
 
     def ask(self, prompt: str, *, json_mode: bool = False) -> str:
+        self.requests += 1
         key = hashlib.sha256(
             f"{self.model}|{self.temperature}|{self.seed}|{json_mode}|{prompt}".encode()
         ).hexdigest()
@@ -52,8 +57,12 @@ class OllamaClient:
             options={"temperature": self.temperature, "seed": self.seed},
             format="json" if json_mode else None,
             think=False,
+            keep_alive="30m",
         )
         self.calls += 1
+        self.tokens += getattr(resp, "eval_count", 0) or 0
+        self.seconds += (getattr(resp, "total_duration", 0) or 0) / 1e9
+        self.thinking_chars += len(getattr(resp.message, "thinking", None) or "")
         out = resp.message.content or ""
         if self.cache:
             self.cache.set(key, out)

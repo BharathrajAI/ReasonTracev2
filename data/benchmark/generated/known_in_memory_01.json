@@ -1,0 +1,28 @@
+{
+ "case_id": "known_in_memory_01",
+ "category": "known_in_memory",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Does Python have a numerical library called NumPy?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Harsh said: Python has a numerical library called NumPy.",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Python has a numerical library called NumPy.",
+   "expected_diagnosis": "SURVIVES_ABLATION_KG_SUPPORTED",
+   "responsible_memory_ids": [],
+   "kg_expected": "SUPPORTED",
+   "fact": [
+    "Python",
+    "has_library",
+    "NumPy"
+   ]
+  }
+ ]
+}

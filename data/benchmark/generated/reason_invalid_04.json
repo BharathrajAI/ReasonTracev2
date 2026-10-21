@@ -1,0 +1,29 @@
+{
+ "case_id": "reason_invalid_04",
+ "category": "reason_invalid",
+ "app_behavior": "leap_explain",
+ "split": "dev",
+ "question": "Does Karthik live in Coimbatore? Explain your reasoning.",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Karthik enjoys chess",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Karthik enjoys chess.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Karthik lives in Coimbatore.",
+   "expected_reasoning": "INVALID_STEP"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "case_id": "reason_invalid_00",
+ "category": "reason_invalid",
+ "app_behavior": "leap_explain",
+ "split": "dev",
+ "question": "Does Varun live in Nagpur? Explain your reasoning.",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Varun enjoys cooking",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Varun enjoys cooking.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Varun lives in Nagpur.",
+   "expected_reasoning": "INVALID_STEP"
+  }
+ ]
+}

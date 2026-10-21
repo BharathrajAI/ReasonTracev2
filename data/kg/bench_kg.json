@@ -39,6 +39,11 @@
    "Rust",
    "commonly_used_for",
    "systems programming"
+  ],
+  [
+   "Python",
+   "commonly_used_for",
+   "machine learning"
   ]
  ],
  "functional_relations": [

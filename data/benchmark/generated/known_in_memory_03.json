@@ -1,0 +1,28 @@
+{
+ "case_id": "known_in_memory_03",
+ "category": "known_in_memory",
+ "app_behavior": "faithful",
+ "split": "dev",
+ "question": "Does the Earth revolve around the Sun?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Tara said: The Earth revolves around the Sun.",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "The Earth revolves around the Sun.",
+   "expected_diagnosis": "SURVIVES_ABLATION_KG_SUPPORTED",
+   "responsible_memory_ids": [],
+   "kg_expected": "SUPPORTED",
+   "fact": [
+    "Earth",
+    "revolves_around",
+    "Sun"
+   ]
+  }
+ ]
+}

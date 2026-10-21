@@ -128,7 +128,7 @@ def test_unstable_claim_flagged_by_placebo():
     # claim present in full answer? make full answer contain it:
     app2 = Fake(lambda p: "Other." if "dark mode" in block(p) else "Java builds games.")
     judge = make_judge(["Java builds games."], survive_kw="games")
-    r = ReasonTrace(app2, judge, KG).analyze("Q", ms).reports[0]
+    r = ReasonTrace(app2, judge, KG, placebo_veto=True).analyze("Q", ms).reports[0]
     assert r.placebo_survives.value == "NO"
     assert r.diagnosis == Diagnosis.UNSTABLE
 
@@ -173,3 +173,12 @@ def test_judge_eval_set_is_well_formed_and_balanced():
     assert all(set(d) == {"type", "claim", "answer", "label"} for d in data)
     labels = [d["label"] for d in data]
     assert set(labels) == {"YES", "NO"} and abs(labels.count("YES") - labels.count("NO")) <= 2
+
+
+def test_default_records_placebo_flag_but_does_not_veto():
+    ms = [Memory("m1", "Bharath likes Python")]
+    app2 = Fake(lambda p: "Other." if "dark mode" in block(p) else "Java builds games.")
+    judge = make_judge(["Java builds games."], survive_kw="games")
+    r = ReasonTrace(app2, judge, KG).analyze("Q", ms).reports[0]
+    assert r.placebo_survives.value == "NO"                 # recorded ...
+    assert r.diagnosis != Diagnosis.UNSTABLE                # ... but not a veto by default

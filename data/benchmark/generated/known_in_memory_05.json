@@ -1,0 +1,28 @@
+{
+ "case_id": "known_in_memory_05",
+ "category": "known_in_memory",
+ "app_behavior": "faithful",
+ "split": "test",
+ "question": "Is R commonly used for statistical computing?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Nikhil said: R is commonly used for statistical computing.",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "R is commonly used for statistical computing.",
+   "expected_diagnosis": "SURVIVES_ABLATION_KG_SUPPORTED",
+   "responsible_memory_ids": [],
+   "kg_expected": "SUPPORTED",
+   "fact": [
+    "R",
+    "commonly_used_for",
+    "statistical computing"
+   ]
+  }
+ ]
+}

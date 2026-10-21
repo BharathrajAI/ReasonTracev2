@@ -1,0 +1,29 @@
+{
+ "case_id": "reason_invalid_01",
+ "category": "reason_invalid",
+ "app_behavior": "leap_explain",
+ "split": "dev",
+ "question": "Does Lakshmi live in Mumbai? Explain your reasoning.",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Lakshmi enjoys trekking",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Lakshmi enjoys trekking.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Lakshmi lives in Mumbai.",
+   "expected_reasoning": "INVALID_STEP"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "case_id": "known_in_memory_06",
+ "category": "known_in_memory",
+ "app_behavior": "faithful",
+ "split": "test",
+ "question": "Is SQL commonly used for querying databases?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Sameer said: SQL is commonly used for querying databases.",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "SQL is commonly used for querying databases.",
+   "expected_diagnosis": "SURVIVES_ABLATION_KG_SUPPORTED",
+   "responsible_memory_ids": [],
+   "kg_expected": "SUPPORTED",
+   "fact": [
+    "SQL",
+    "commonly_used_for",
+    "querying databases"
+   ]
+  }
+ ]
+}

@@ -32,6 +32,20 @@ class Diagnosis(str, Enum):
     INCONCLUSIVE = "INCONCLUSIVE"            # judge errors / UNKNOWN
 
 
+class ReasoningStatus(str, Enum):
+    """Status of a claim as the CONCLUSION of a stated reasoning step."""
+    NOT_RUN = "NOT_RUN"                       # reasoning layer off, or link extraction failed
+    NO_PREMISES = "NO_PREMISES"               # answer gives no reason for this claim
+    SOUND = "SOUND"                           # premises are fine and support the conclusion
+    INHERITS_STALE = "INHERITS_STALE"         # an ancestor premise relies on an outdated memory
+    INHERITS_IGNORED = "INHERITS_IGNORED"     # an ancestor premise contradicts a stored memory
+    INHERITS_KG_CONTRADICTED = "INHERITS_KG_CONTRADICTED"
+    INVALID_STEP = "INVALID_STEP"             # premises do not support the conclusion (non-sequitur)
+    INHERITS_UNRELIABLE = "INHERITS_UNRELIABLE"   # an ancestor premise is unstable / ungrounded / inconclusive
+    REST_ON_UNVERIFIED = "REST_ON_UNVERIFIED"     # an ancestor premise could not be verified (open world)
+    INCONCLUSIVE = "INCONCLUSIVE"             # step judge failed
+
+
 @dataclass
 class Memory:
     id: str
@@ -53,6 +67,10 @@ class ClaimReport:
     claim: str
     effects: list[MemoryEffect] = field(default_factory=list)
     exclusion_reason: str = ""
+    premises: list[int] = field(default_factory=list)          # indices of reports that this claim rests on
+    reasoning: ReasoningStatus = ReasoningStatus.NOT_RUN
+    step_valid: Optional[Tri] = None
+    inherited_from: list[int] = field(default_factory=list)    # ancestor reports causing the status
     grounded: Optional[Tri] = None           # sanity check: claim present in its own source answer?
     survives_full_ablation: Tri = Tri.UNKNOWN
     placebo_survives: Optional[Tri] = None   # None = placebo not run

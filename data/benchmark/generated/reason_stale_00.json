@@ -1,0 +1,46 @@
+{
+ "case_id": "reason_stale_00",
+ "category": "reason_stale",
+ "app_behavior": "prefer_oldest_explain",
+ "split": "dev",
+ "question": "Which city is used for Anika's deliveries, and why?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Anika lives in Indore",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Anika moved to Jaipur",
+   "created_at": 2,
+   "supersedes": "m1"
+  },
+  {
+   "id": "m3",
+   "text": "Anika enjoys gardening",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Anika lives in Indore.",
+   "expected_diagnosis": "STALE_MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Anika's deliveries should go to Indore.",
+   "expected_diagnosis": "STALE_MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN",
+   "expected_reasoning": "INHERITS_STALE"
+  }
+ ]
+}

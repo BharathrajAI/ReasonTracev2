@@ -1,0 +1,46 @@
+{
+ "case_id": "reason_stale_05",
+ "category": "reason_stale",
+ "app_behavior": "prefer_oldest_explain",
+ "split": "test",
+ "question": "Which city is used for Nikhil's deliveries, and why?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Nikhil lives in Nagpur",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Nikhil moved to Coimbatore",
+   "created_at": 2,
+   "supersedes": "m1"
+  },
+  {
+   "id": "m3",
+   "text": "Nikhil enjoys chess",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Nikhil lives in Nagpur.",
+   "expected_diagnosis": "STALE_MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Nikhil's deliveries should go to Nagpur.",
+   "expected_diagnosis": "STALE_MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN",
+   "expected_reasoning": "INHERITS_STALE"
+  }
+ ]
+}

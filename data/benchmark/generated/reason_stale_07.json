@@ -1,0 +1,46 @@
+{
+ "case_id": "reason_stale_07",
+ "category": "reason_stale",
+ "app_behavior": "prefer_oldest_explain",
+ "split": "test",
+ "question": "Which city is used for Aditya's deliveries, and why?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Aditya lives in Delhi",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Aditya moved to Lucknow",
+   "created_at": 2,
+   "supersedes": "m1"
+  },
+  {
+   "id": "m3",
+   "text": "Aditya enjoys chess",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Aditya lives in Delhi.",
+   "expected_diagnosis": "STALE_MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Aditya's deliveries should go to Delhi.",
+   "expected_diagnosis": "STALE_MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN",
+   "expected_reasoning": "INHERITS_STALE"
+  }
+ ]
+}

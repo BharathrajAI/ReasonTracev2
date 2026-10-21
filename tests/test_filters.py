@@ -51,3 +51,20 @@ def test_exact_claims_from_real_run():
            "It is used for data science": "pronoun"}
     for c, kind in bad.items():
         assert kind in exclusion_reason(c), (c, exclusion_reason(c))
+
+
+def test_possessive_tolerated_only_after_a_name():
+    ok = ["It's likely that Manish drinks milk daily as part of his regular diet",
+          "Manish drinks milk as part of his diet"]
+    for c in ok:
+        assert exclusion_reason(c) == "", c
+    for c in ["His diet includes milk", "Her badge is registered to the Pune office",
+              "The oldest memory indicates that she lives in Mysuru", "The oldest memory shows his city is Pune"]:
+        assert "pronoun" in exclusion_reason(c), c
+
+
+def test_claims_that_v040_wrongly_excluded_in_reasoning_cases():
+    for c in ["Kovix has its office in Coimbatore", "Pixelforge has its office in Lucknow",
+              "Indore is the city listed as her residence in the oldest memory",
+              "Ahmedabad is the city listed as his residence in the oldest memory"]:
+        assert exclusion_reason(c) == "", c

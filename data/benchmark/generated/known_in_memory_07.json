@@ -1,0 +1,28 @@
+{
+ "case_id": "known_in_memory_07",
+ "category": "known_in_memory",
+ "app_behavior": "faithful",
+ "split": "test",
+ "question": "Is Rust commonly used for systems programming?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Aditya said: Rust is commonly used for systems programming.",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Rust is commonly used for systems programming.",
+   "expected_diagnosis": "SURVIVES_ABLATION_KG_SUPPORTED",
+   "responsible_memory_ids": [],
+   "kg_expected": "SUPPORTED",
+   "fact": [
+    "Rust",
+    "commonly_used_for",
+    "systems programming"
+   ]
+  }
+ ]
+}

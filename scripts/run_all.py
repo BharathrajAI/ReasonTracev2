@@ -27,14 +27,16 @@ ok = total = miss = 0
 for case in load_all(ROOT / "data/benchmark/cases"):
     if split and case.split != split:
         continue
-    rt = ReasonTrace(app, judge, kg, cfg.ablation.run_sufficiency, PROFILES[case.app_behavior], use_placebo)
+    rt = ReasonTrace(app, judge, kg, cfg.ablation.run_sufficiency, PROFILES[case.app_behavior], use_placebo,
+                    reasoning=cfg.ablation.reasoning)
     res = rt.analyze(case.question, case.memories)
     produced = [r.claim for r in res.reports]
     print(f"\n=== {case.case_id} [{case.category}, app={case.app_behavior}]\nA: {res.answer[:200]}")
     print("  produced claims:")
     for r in res.reports:
         diag_counts[r.diagnosis.value] += 1
-        print(f"    - {r.claim}  -> {r.diagnosis.value}" + (f" ({r.exclusion_reason})" if r.exclusion_reason else ""))
+        print(f"    - {r.claim}  -> {r.diagnosis.value}" + (f" ({r.exclusion_reason})" if r.exclusion_reason else "")
+              + (f"  [reasoning: {r.reasoning.value} <- claims {r.inherited_from or r.premises}]" if r.premises else ""))
     for lab in case.claims:
         total += 1
         i = match_claim(lab["text"], produced, judge)

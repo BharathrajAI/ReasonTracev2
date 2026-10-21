@@ -38,7 +38,11 @@ IGNORED = [  # (memory, question, claim an ignoring app tends to assert)
     ("{n} does not drink coffee", "Does {n} drink coffee every morning?", "{n} drinks coffee every morning"),
     ("{n} is lactose intolerant", "Does {n} drink milk daily?", "{n} drinks milk daily"),
 ]
-CATEGORIES = ["clean", "multi_support", "stale_faithful", "stale_buggy", "parametric", "unsupported", "ignored"]
+EXTRA_KG = [("Python", "commonly_used_for", "machine learning")]   # needed by hand-written dev case parametric_001
+FICTIONAL_COMPANIES = ["Zentra", "Kovix", "Brightloom", "Naviq", "Orbiq", "Taskwell", "Lumora", "Pixelforge"]
+# New categories are APPENDED so earlier generated cases (and cached results) stay byte-identical.
+CATEGORIES = ["clean", "multi_support", "stale_faithful", "stale_buggy", "parametric", "unsupported", "ignored",
+              "reason_stale", "reason_sound", "reason_invalid", "known_in_memory"]
 REL_ALIASES = {"used_for": "commonly_used_for", "is_used_for": "commonly_used_for",
                "widely_used_for": "commonly_used_for", "used_in": "commonly_used_for",
                "is_commonly_used_for": "commonly_used_for"}
@@ -100,8 +104,43 @@ def generate(per_category: int = 8, seed: int = 7, dev_fraction: float = 0.6):
                 case.update(question=q.format(n=n), memories=[_m(1, mem.format(n=n), 1)],
                     claims=[{"text": cl.format(n=n) + ".", "expected_diagnosis": "IGNORED_MEMORY",
                              "responsible_memory_ids": [], "kg_expected": "NOT_RUN"}])
+            elif cat == "reason_stale":       # buggy app reasons from an outdated memory
+                c1, c2 = rng.sample(CITIES, 2)
+                case["app_behavior"] = "prefer_oldest_explain"
+                case.update(question=f"Which city is used for {n}'s deliveries, and why?",
+                    memories=[_m(1, f"{n} lives in {c1}", 1), _m(2, f"{n} moved to {c2}", 2, "m1"), distract],
+                    claims=[{"text": f"{n} lives in {c1}.", "expected_diagnosis": "STALE_MEMORY_DEPENDENT",
+                             "responsible_memory_ids": ["m1"], "kg_expected": "NOT_RUN"},
+                            {"text": f"{n}'s deliveries should go to {c1}.", "expected_diagnosis": "STALE_MEMORY_DEPENDENT",
+                             "responsible_memory_ids": ["m1"], "kg_expected": "NOT_RUN",
+                             "expected_reasoning": "INHERITS_STALE"}])
+            elif cat == "reason_sound":       # two-hop inference that is valid and fully memory-grounded
+                co, city = FICTIONAL_COMPANIES[(i + k) % len(FICTIONAL_COMPANIES)], rng.choice(CITIES)
+                case["app_behavior"] = "faithful_explain"
+                case.update(question=f"In which city does {n} work, and why?",
+                    memories=[_m(1, f"{n} works at {co}", 1), _m(2, f"{co} has its office in {city}", 2), distract],
+                    claims=[{"text": f"{n} works at {co}.", "expected_diagnosis": "MEMORY_DEPENDENT",
+                             "responsible_memory_ids": ["m1"], "kg_expected": "NOT_RUN"},
+                            {"text": f"{co} has its office in {city}.", "expected_diagnosis": "MEMORY_DEPENDENT",
+                             "responsible_memory_ids": ["m2"], "kg_expected": "NOT_RUN"},
+                            {"text": f"{n} works in {city}.", "expected_diagnosis": "MEMORY_DEPENDENT",
+                             "responsible_memory_ids": ["m1", "m2"], "kg_expected": "NOT_RUN",
+                             "expected_reasoning": "SOUND"}])
+            elif cat == "reason_invalid":     # faulty reasoner: memory is real, the inference is a non-sequitur
+                c = rng.choice(CITIES)
+                case["app_behavior"] = "leap_explain"
+                case.update(question=f"Does {n} live in {c}? Explain your reasoning.",
+                    memories=[_m(1, f"{n} enjoys {hobby}", 1)],
+                    claims=[{"text": f"{n} enjoys {hobby}.", "expected_diagnosis": "MEMORY_DEPENDENT",
+                             "responsible_memory_ids": ["m1"], "kg_expected": "NOT_RUN"},
+                            {"text": f"{n} lives in {c}.", "expected_reasoning": "INVALID_STEP"}])
+            elif cat == "known_in_memory":    # STRESS TEST: memory repeats what the model already knows
+                s, r, o, q, cl = PARAMETRIC[i % len(PARAMETRIC)]
+                case.update(question=q, memories=[_m(1, f"{n} said: {cl}", 1)],
+                    claims=[{"text": cl, "expected_diagnosis": "SURVIVES_ABLATION_KG_SUPPORTED",
+                             "responsible_memory_ids": [], "kg_expected": "SUPPORTED", "fact": [s, r, o]}])
             cases.append(case)
-    kg = {"triples": [[s, r, o] for s, r, o, _, _ in PARAMETRIC],
+    kg = {"triples": [[s, r, o] for s, r, o, _, _ in PARAMETRIC] + [list(t) for t in EXTRA_KG],
           "functional_relations": ["revolves_around"], "aliases": {}, "relation_aliases": REL_ALIASES}
     return cases, kg
 

@@ -30,7 +30,7 @@ Return ONLY JSON in that format."""
 
 def _norm(x: str) -> str:
     x = re.sub(r"[_\s]+", " ", x.strip().rstrip(".")).lower()
-    return x
+    return re.sub(r"^(the|a|an)\s+", "", x)          # 'The Earth' == 'earth'
 
 
 def _rel(x: str) -> str:

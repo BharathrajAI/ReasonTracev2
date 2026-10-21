@@ -1,0 +1,55 @@
+{
+ "case_id": "reason_sound_05",
+ "category": "reason_sound",
+ "app_behavior": "faithful_explain",
+ "split": "test",
+ "question": "In which city does Rhea work, and why?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Rhea works at Naviq",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Naviq has its office in Nagpur",
+   "created_at": 2,
+   "supersedes": null
+  },
+  {
+   "id": "m3",
+   "text": "Rhea enjoys painting",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Rhea works at Naviq.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Naviq has its office in Nagpur.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m2"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Rhea works in Nagpur.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1",
+    "m2"
+   ],
+   "kg_expected": "NOT_RUN",
+   "expected_reasoning": "SOUND"
+  }
+ ]
+}

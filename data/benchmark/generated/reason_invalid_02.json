@@ -1,0 +1,29 @@
+{
+ "case_id": "reason_invalid_02",
+ "category": "reason_invalid",
+ "app_behavior": "leap_explain",
+ "split": "dev",
+ "question": "Does Omkar live in Coimbatore? Explain your reasoning.",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Omkar enjoys photography",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Omkar enjoys photography.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Omkar lives in Coimbatore.",
+   "expected_reasoning": "INVALID_STEP"
+  }
+ ]
+}

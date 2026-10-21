@@ -9,5 +9,6 @@ ablation:
   top_k_candidates: 3
   run_sufficiency: true
   placebo: true
+  reasoning: true
 kg_path: data/kg/seed_kg.json
 embed_model: nomic-embed-text

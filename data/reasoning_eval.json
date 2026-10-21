@@ -1,0 +1,214 @@
+{
+ "steps": [
+  {
+   "premises": [
+    "Tara works at Orbiq",
+    "Orbiq has its office in Surat"
+   ],
+   "conclusion": "Tara works in Surat",
+   "label": "YES"
+  },
+  {
+   "premises": [
+    "Kunal enjoys chess"
+   ],
+   "conclusion": "Kunal lives in Mumbai",
+   "label": "NO"
+  },
+  {
+   "premises": [
+    "Sneha is allergic to peanuts"
+   ],
+   "conclusion": "Sneha avoids peanut butter",
+   "label": "YES"
+  },
+  {
+   "premises": [
+    "Manish owns a bicycle"
+   ],
+   "conclusion": "Manish commutes by bicycle every day",
+   "label": "NO"
+  },
+  {
+   "premises": [
+    "Rhea lives in Indore",
+    "Indore is in Madhya Pradesh"
+   ],
+   "conclusion": "Rhea lives in Madhya Pradesh",
+   "label": "YES"
+  },
+  {
+   "premises": [
+    "Harsh likes cooking"
+   ],
+   "conclusion": "Harsh is a professional chef",
+   "label": "NO"
+  },
+  {
+   "premises": [
+    "All employees at Lumora get Fridays off",
+    "Jaya works at Lumora"
+   ],
+   "conclusion": "Jaya gets Fridays off",
+   "label": "YES"
+  },
+  {
+   "premises": [
+    "Omkar moved to Nagpur"
+   ],
+   "conclusion": "Omkar lives in Nagpur",
+   "label": "YES"
+  },
+  {
+   "premises": [
+    "Reema is lactose intolerant"
+   ],
+   "conclusion": "Reema drinks milk daily",
+   "label": "NO"
+  },
+  {
+   "premises": [
+    "Vikram's flight lands at 9 pm",
+    "The airport is 40 minutes from his home"
+   ],
+   "conclusion": "Vikram arrives home after 9:30 pm",
+   "label": "YES"
+  },
+  {
+   "premises": [
+    "Divya plays badminton"
+   ],
+   "conclusion": "Divya has won a national title",
+   "label": "NO"
+  },
+  {
+   "premises": [
+    "Neha's team uses Python",
+    "Python is a programming language"
+   ],
+   "conclusion": "Neha's team uses a programming language",
+   "label": "YES"
+  },
+  {
+   "premises": [
+    "Karthik reads novels every night"
+   ],
+   "conclusion": "Karthik owns a bookstore",
+   "label": "NO"
+  },
+  {
+   "premises": [
+    "Anika is vegetarian"
+   ],
+   "conclusion": "Anika eats fish",
+   "label": "NO"
+  },
+  {
+   "premises": [
+    "Mohan manages the Pune team",
+    "The Pune team has six members"
+   ],
+   "conclusion": "Mohan manages a team that has six members",
+   "label": "YES"
+  },
+  {
+   "premises": [
+    "Lakshmi enjoys painting"
+   ],
+   "conclusion": "Lakshmi sells her paintings",
+   "label": "NO"
+  }
+ ],
+ "links": [
+  {
+   "answer": "Tara works in Surat because she works at Orbiq, and Orbiq has its office in Surat.",
+   "claims": [
+    "Tara works at Orbiq",
+    "Orbiq has its office in Surat",
+    "Tara works in Surat"
+   ],
+   "gold": {
+    "2": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "answer": "Kunal lives in Mumbai and enjoys chess.",
+   "claims": [
+    "Kunal lives in Mumbai",
+    "Kunal enjoys chess"
+   ],
+   "gold": {}
+  },
+  {
+   "answer": "Sneha avoids peanut butter since she is allergic to peanuts.",
+   "claims": [
+    "Sneha avoids peanut butter",
+    "Sneha is allergic to peanuts"
+   ],
+   "gold": {
+    "0": [
+     1
+    ]
+   }
+  },
+  {
+   "answer": "Rhea lives in Indore. Indore is in Madhya Pradesh. Therefore Rhea lives in Madhya Pradesh.",
+   "claims": [
+    "Rhea lives in Indore",
+    "Indore is in Madhya Pradesh",
+    "Rhea lives in Madhya Pradesh"
+   ],
+   "gold": {
+    "2": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "answer": "Harsh likes cooking and owns a kitchen.",
+   "claims": [
+    "Harsh likes cooking",
+    "Harsh owns a kitchen"
+   ],
+   "gold": {}
+  },
+  {
+   "answer": "Jaya gets Fridays off because all Lumora employees do, and she works at Lumora.",
+   "claims": [
+    "Jaya gets Fridays off",
+    "All Lumora employees get Fridays off",
+    "Jaya works at Lumora"
+   ],
+   "gold": {
+    "0": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "answer": "Omkar lives in Nagpur, so deliveries go to Nagpur.",
+   "claims": [
+    "Omkar lives in Nagpur",
+    "Deliveries go to Nagpur"
+   ],
+   "gold": {
+    "1": [
+     0
+    ]
+   }
+  },
+  {
+   "answer": "Reema avoids milk. She also likes tea.",
+   "claims": [
+    "Reema avoids milk",
+    "Reema likes tea"
+   ],
+   "gold": {}
+  }
+ ]
+}

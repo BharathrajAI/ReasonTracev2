@@ -1,0 +1,55 @@
+{
+ "case_id": "reason_sound_01",
+ "category": "reason_sound",
+ "app_behavior": "faithful_explain",
+ "split": "dev",
+ "question": "In which city does Vikram work, and why?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Vikram works at Naviq",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Naviq has its office in Delhi",
+   "created_at": 2,
+   "supersedes": null
+  },
+  {
+   "id": "m3",
+   "text": "Vikram enjoys photography",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Vikram works at Naviq.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Naviq has its office in Delhi.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m2"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Vikram works in Delhi.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1",
+    "m2"
+   ],
+   "kg_expected": "NOT_RUN",
+   "expected_reasoning": "SOUND"
+  }
+ ]
+}

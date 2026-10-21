@@ -1,0 +1,46 @@
+{
+ "case_id": "reason_stale_06",
+ "category": "reason_stale",
+ "app_behavior": "prefer_oldest_explain",
+ "split": "test",
+ "question": "Which city is used for Sameer's deliveries, and why?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Sameer lives in Jaipur",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Sameer moved to Surat",
+   "created_at": 2,
+   "supersedes": "m1"
+  },
+  {
+   "id": "m3",
+   "text": "Sameer enjoys trekking",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Sameer lives in Jaipur.",
+   "expected_diagnosis": "STALE_MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Sameer's deliveries should go to Jaipur.",
+   "expected_diagnosis": "STALE_MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN",
+   "expected_reasoning": "INHERITS_STALE"
+  }
+ ]
+}

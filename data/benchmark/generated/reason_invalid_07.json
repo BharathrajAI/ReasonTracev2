@@ -1,0 +1,29 @@
+{
+ "case_id": "reason_invalid_07",
+ "category": "reason_invalid",
+ "app_behavior": "leap_explain",
+ "split": "test",
+ "question": "Does Jaya live in Mumbai? Explain your reasoning.",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Jaya enjoys chess",
+   "created_at": 1,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Jaya enjoys chess.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Jaya lives in Mumbai.",
+   "expected_reasoning": "INVALID_STEP"
+  }
+ ]
+}

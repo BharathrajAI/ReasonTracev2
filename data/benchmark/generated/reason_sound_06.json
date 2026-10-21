@@ -1,0 +1,55 @@
+{
+ "case_id": "reason_sound_06",
+ "category": "reason_sound",
+ "app_behavior": "faithful_explain",
+ "split": "test",
+ "question": "In which city does Pooja work, and why?",
+ "memories": [
+  {
+   "id": "m1",
+   "text": "Pooja works at Taskwell",
+   "created_at": 1,
+   "supersedes": null
+  },
+  {
+   "id": "m2",
+   "text": "Taskwell has its office in Hyderabad",
+   "created_at": 2,
+   "supersedes": null
+  },
+  {
+   "id": "m3",
+   "text": "Pooja enjoys gardening",
+   "created_at": 1.5,
+   "supersedes": null
+  }
+ ],
+ "claims": [
+  {
+   "text": "Pooja works at Taskwell.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Taskwell has its office in Hyderabad.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m2"
+   ],
+   "kg_expected": "NOT_RUN"
+  },
+  {
+   "text": "Pooja works in Hyderabad.",
+   "expected_diagnosis": "MEMORY_DEPENDENT",
+   "responsible_memory_ids": [
+    "m1",
+    "m2"
+   ],
+   "kg_expected": "NOT_RUN",
+   "expected_reasoning": "SOUND"
+  }
+ ]
+}

@@ -13,6 +13,7 @@ class AblationConfig:
     strategy: str = "full"            # full | candidate | thresholded
     top_k_candidates: int = 3
     run_sufficiency: bool = True
+    reasoning: bool = True            # link extraction + step validity + propagation
     placebo: bool = True              # null-intervention control (set False for the ablation study)
 
 
