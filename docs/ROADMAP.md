@@ -6,5 +6,5 @@ P4 Evaluation (built, not yet run): generator, baselines, metrics, run_eval.py. 
 P3b Reasoning layer (built, unvalidated on real models): reasoning.py, reason_* benchmark categories, scripts/eval_reasoning.py.
 P4b (v0.4.0) Placebo = flag not veto (dev evidence); entail_pipeline baseline; known_in_memory stress category; inspect_results.py.
 P4c (v0.5.0) freeze guard (scripts/freeze.py; run_eval refuses test split if anything changed), natural-case folder, diagnosis-derived reasoning baseline.
-P5 Delivery: FastAPI wrapper, Streamlit dashboard.
+P5 Delivery (DONE, outside the frozen files): serve/ (service + FastAPI), dashboard/, scripts/analyze.py, scripts/check_setup.py, docs.
 P6 Paper: results, failure analysis, related work (add FActScore, SAFE, ContextCite, LongMemEval after verifying).

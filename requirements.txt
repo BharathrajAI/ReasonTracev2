@@ -1,10 +1,13 @@
+# Core
 ollama>=0.4
-sentence-transformers>=3.0
+pyyaml>=6.0
 networkx>=3.2
 numpy>=1.26
-pyyaml>=6.0
-python-dotenv>=1.0
+# Demo, API, CLI
+streamlit>=1.50
 fastapi>=0.110
 uvicorn>=0.29
-streamlit>=1.35
+pandas>=2.0
+# Tests
 pytest>=8.0
+httpx>=0.27
